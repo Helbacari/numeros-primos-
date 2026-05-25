@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prime Shield // Seguridad de Códigos de Acceso</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="encabezado">
+        <div class="decoracion-burbujas" aria-hidden="true"></div>
+        <div class="contenedor-header">
+            <span class="cyber-badge">🔒 SEGURIDAD</span>
+            <h1>Tu Seguridad <span class="text-gradient">Primero</span></h1>
+            <p class="subtitulo">Validación de contraseñas y pines mediante entropía matemática elemental</p>
+            <p class="autor">Protege tus sistemas con la impredecibilidad numérica</p>
+        </div>
+    </header>
+
+    <main class="contenedor">
+
+        <section class="tarjeta" id="contexto">
+            <h2><span class="icon">🔑</span> Contexto del Problema Real</h2>
+            <div class="grid-dos-columnas">
+                <div class="texto-bloque">
+                    <p>En la seguridad informática y el control de accesos, las contraseñas basadas en patrones predecibles o secuencias aritméticas simples son sumamente vulnerables a ataques de fuerza bruta. La solución óptima para verificar tokens de alta seguridad radica en la <strong>Teoría de Números y la Primalidad</strong>.</p>
+                    <p>Al aplicar un filtro donde <strong>solo se consideren válidos los códigos que sean números primos</strong>, se descartan de inmediato patrones comunes y duplicados. Debido a que los números primos carecen de divisores exactos más allá de sí mismos y la unidad, introducen una distribución asimétrica que incrementa la entropía, protegiendo los sistemas de autenticación de forma nativa.</p>
+                </div>
+                <div class="tabla-contenedor">
+                    <h3>Escala de Validación Base (Tokens Comunes)</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Código Token</th>
+                                <th>Longitud</th>
+                                <th>Divisores</th>
+                                <th>Estado de Seguridad</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Código 7</td><td>1 Dígito</td><td>1, 7</td><td><span class="tag tag-seguro">SEGURO (Primo)</span></td></tr>
+                            <tr><td>Código 9</td><td>1 Dígito</td><td>1, 3, 9</td><td><span class="tag tag-rechazado">RECHAZADO (Múltiplo de 3)</span></td></tr>
+                            <tr><td>Código 97</td><td>2 Dígitos</td><td>1, 97</td><td><span class="tag tag-seguro">SEGURO (Primo)</span></td></tr>
+                            <tr><td>Código 100</td><td>3 Dígitos</td><td>Multiples</td><td><span class="tag tag-rechazado">RECHAZADO (Múltiplo de 2)</span></td></tr>
+                            <tr><td>Código 739</td><td>3 Dígitos</td><td>1, 739</td><td><span class="tag tag-seguro">SEGURO (Primo)</span></td></tr>
+                            <tr><td>Código 8293</td><td>4 Dígitos</td><td>1, 8293</td><td><span class="tag tag-seguro">SEGURO (Primo)</span></td></tr>
+                            <tr><td>Código 9999</td><td>4 Dígitos</td><td>Multiples</td><td><span class="tag tag-rechazado">RECHAZADO (Múltiplo de 3)</span></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="tarjeta" id="algoritmo">
+            <h2><span class="icon">🧮</span> Explicación del Algoritmo</h2>
+            <p>El motor criptográfico evalúa la primalidad del token descartando factores triviales (números menores a 2 y pares). Posteriormente, ejecuta un barrido sistemático optimizado:</p>
+            
+            <div class="secuencia-visual">
+                <div class="nodo-wrapper"><span class="nodo animate">N = Token</span></div><span class="op">→</span>
+                <div class="nodo-wrapper"><span class="nodo animate">¿N ≤ 1? ❌</span></div><span class="op">→</span>
+                <div class="nodo-wrapper"><span class="nodo">¿Par o Múltiplo de 3? ❌</span></div><span class="op">→</span>
+                <div class="nodo-wrapper"><span class="nodo highlight">Ciclo Iterativo √N 🛡️</span></div>
+                <span class="puntos">...</span>
+            </div>
+            
+            <p>Para cumplir de forma estricta con las restricciones de ingeniería de software, el algoritmo utiliza <strong>variables escalares puras (iterador, límite superior, bandera de estado)</strong> para procesar el análisis, eliminando por completo el uso de vectores, arrays o diccionarios precargados en la memoria del dispositivo.</p>
+        </section>
+
+        <section class="tarjeta simulador-tarjeta" id="simulador">
+            <h2><span class="icon">🛡️</span> Validador de Seguridad Criptográfica</h2>
+            <p class="desc-form">Ingresa un código numérico entero para verificar si cumple la condición de primalidad y evaluar su viabilidad como clave de acceso segura.</p>
+
+            <form id="form-primos" onsubmit="return false;" novalidate>
+                <div class="inputs-inline">
+                    <div class="grupo-input">
+                        <label for="codigo-token">Código Numérico a Validar</label>
+                        <div class="input-glow-wrapper">
+                            <span class="input-icon">🔐</span>
+                            <input type="number" id="codigo-token" min="2" max="99999999" value="8293" placeholder="Ej. 8293">
+                        </div>
+                    </div>
+                </div>
+                <button type="button" id="btn-calcular" class="btn-premium">
+                    <span>⚡ Verificar Primalidad del Código</span>
+                </button>
+            </form>
+
+            <div id="resultado" class="resultado-box" aria-live="polite">
+                <div class="placeholder-texto">
+                    <div class="escudo-animado">🛡️</div>
+                    <p>El diagnóstico de seguridad aparecerá aquí tras presionar el botón.</p>
+                </div>
+            </div>
+        </section>
+
+    
+            <section class="tarjeta" id="codigo">
+            <h2><span class="icon">💻</span> ¿Cómo funciona el código JavaScript?</h2>
+            <p>La lógica de validación se basa en una optimización computacional que limita las iteraciones de control de flujo a la raíz cuadrada del número ingresado:</p>
+
+            <div class="bloque-codigo-premium">
+                <div class="codigo-header-premium">
+                    <div class="controles-consola">
+                        <span class="punto-control mac-rojo"></span>
+                        <span class="punto-control mac-amarillo"></span>
+                        <span class="punto-control mac-verde"></span>
+                    </div>
+                    <div class="pestana-archivo">crypto-validator.js</div>
+                    <button class="btn-copiar" type="button" aria-label="Copiar código">
+                        <span>📋 Copiar</span>
+                    </button>
+                </div>
+                <div class="codigo-wrapper-scroll">
+<pre><code><span class="com">// 1. Escuchamos el clic del botón de la interfaz de forma limpia</span>
+<span class="keyword">document</span>.<span class="function">getElementById</span>(<span class="string">'btn-calcular'</span>).<span class="function">addEventListener</span>(<span class="string">'click'</span>, validarCodigoPrimo);
+
+<span class="keyword">function</span> <span class="function">validarCodigoPrimo</span>() {
+    <span class="com">// 2. Captura de datos desde el DOM</span>
+    <span class="keyword">var</span> numero = <span class="keyword">parseInt</span>(<span class="keyword">document</span>.<span class="function">getElementById</span>(<span class="string">'codigo-token'</span>).value);
+    <span class="keyword">var</span> divResultado = <span class="keyword">document</span>.<span class="function">getElementById</span>(<span class="string">'resultado'</span>);
+
+    <span class="com">// 3. Validaciones de rango seguro</span>
+    <span class="keyword">if</span> (<span class="keyword">isNaN</span>(numero) || numero &lt; <span class="number">1</span>) {
+        divResultado.innerHTML = <span class="string">"&lt;span class='error-msg'&gt;⚠ Por favor, ingresa un código numérico válido.&lt;/span&gt;"</span>;
+        <span class="keyword">return</span>;
+    }
+
+    <span class="com">// 4. Inicialización de variables escalares puras (Casos base)</span>
+    <span class="keyword">if</span> (numero === <span class="number">1</span>) { <span class="keyword">return</span> <span class="function">inyectarResultado</span>(<span class="keyword">false</span>, <span class="string">"No es Primo"</span>, numero); }
+    <span class="keyword">if</span> (numero === <span class="number">2</span> || numero === <span class="number">3</span>) { <span class="keyword">return</span> <span class="function">inyectarResultado</span>(<span class="keyword">true</span>, <span class="string">"Es Primo Absoluto"</span>, numero); }
+    <span class="keyword">if</span> (numero % <span class="number">2</span> === <span class="number">0</span> || numero % <span class="number">3</span> === <span class="number">0</span>) { <span class="keyword">return</span> <span class="function">inyectarResultado</span>(<span class="keyword">false</span>, <span class="string">"Múltiplo de 2 o 3"</span>, numero); }
+
+    <span class="com">// 5. Ciclo iterativo eficiente (While optimizado con paso de 6)</span>
+    <span class="keyword">var</span> esPrimo = <span class="keyword">true</span>;
+    <span class="keyword">var</span> i = <span class="number">5</span>;
+    <span class="keyword">while</span> (i * i &lt;= numero) {
+        <span class="keyword">if</span> (numero % i === <span class="number">0</span> || numero % (i + <span class="number">2</span>) === <span class="number">0</span>) {
+            esPrimo = <span class="keyword">false</span>;
+            <span class="keyword">break</span>; <span class="com">// Factor detectado, se rompe el ciclo para ahorrar CPU</span>
+        }
+        i = i + <span class="number">6</span>;
+    }
+    
+    <span class="com">// 6. Renderizado final en la interfaz</span>
+    <span class="function">inyectarResultado</span>(esPrimo, esPrimo ? <span class="string">"Seguro"</span> : <span class="string">"Vulnerable"</span>, numero);
+}</code></pre>
+                </div>
+            </div>
+
+            <div class="pasos-linea-tiempo">
+                <div class="paso-card">
+                    <div class="paso-badge">01</div>
+                    <div class="paso-contenido">
+                        <strong>Escucha Activa</strong>
+                        <p>Vincula el botón al script sin usar atributos obsoletos dentro de las etiquetas HTML tradicionales.</p>
+                    </div>
+                </div>
+                <div class="paso-card">
+                    <div class="paso-badge">02</div>
+                    <div class="paso-contenido">
+                        <strong>Lectura de Datos</strong>
+                        <p>Extrae el código numérico directamente desde el DOM de manera limpia y reactiva.</p>
+                    </div>
+                </div>
+                <div class="paso-card">
+                    <div class="paso-badge">03</div>
+                    <div class="paso-contenido">
+                        <strong>Optimización Raíz</strong>
+                        <p>Establece aritméticamente que no es necesario buscar divisores de control más allá de $\sqrt{N}$.</p>
+                    </div>
+                </div>
+                <div class="paso-card">
+                    <div class="paso-badge">04</div>
+                    <div class="paso-contenido">
+                        <strong>Corte de Ciclo</strong>
+                        <p>Usa la instrucción <code>break</code> escalar para detener el análisis en el instante exacto en que halla una debilidad.</p>
+                    </div>
+                </div>
+                <div class="paso-card">
+                    <div class="paso-badge">05</div>
+                    <div class="paso-contenido">
+                        <strong>Inyección Grid</strong>
+                        <p>Envuelve las métricas de seguridad finales dentro de componentes de tarjetas dinámicas asignadas a la rejilla CSS.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="tarjeta" id="conclusion">
+            <h2><span class="icon">🏆</span> Conclusión Tecnológica</h2>
+            <p>Este simulador computacional demuestra de manera práctica que la teoría de números abstracta tiene utilidades directas en la ingeniería de ciberseguridad y el diseño de criptografía simétrica ligera.</p>
+            <p>Al programar este validador de tokens utilizando exclusivamente estructuras de control iterativas y variables escalares puras, optimizamos el rendimiento de la aplicación en memoria, transformando una propiedad matemática en una barrera de control en tiempo real capaz de ejecutarse eficientemente en hardware limitado.</p>
+        </section>
+
+    </main>
+
+    <footer class="pie">
+        <p>Desafío Web — Prime Shield Security</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
